@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keymora File Format</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a href="index.html">Keymora</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="es.html">Español</a></nav></header>
+<main>
+<h1>Keymora file format, version 1</h1>
+<p>This is how Keymora stores files in a backup, so you can read your own files with your 12 words without the app. All integers are big-endian. "AES-GCM box" means AES-256-GCM output as 12-byte random nonce, ciphertext, 16-byte tag. UUIDs written as text are upper case. In JSON, binary values are Base64 and dates are seconds since 2001-01-01 UTC.</p>
+<h2>Keys</h2>
+<p>Every derived key is HKDF-SHA256 with an empty salt, the info string <code>keymora.v1.&lt;label&gt;</code> and 32 bytes of output.</p>
+<ul>
+<li>The 12 words are BIP-39 (English or Spanish list): 128 bits of entropy and a 4-bit checksum. Words key = HKDF(entropy, "recovery"). The BIP-39 seed function is not used.</li>
+<li>The vault's master key is 32 random bytes.</li>
+<li>Each file has its own random 32-byte key, stored inside its encrypted description.</li>
+</ul>
+<h2>Backup folder: &lt;vault UUID&gt;/</h2>
+<h3>recovery.json</h3>
+<p>Fields: <code>version</code>, <code>vaultID</code>, <code>recovery</code> (AES-GCM box of the master key under the words key, additional data <code>recovery.&lt;vault UUID&gt;</code>), <code>phrase</code> (the entropy under HKDF(master, "phrase"), additional data the vault UUID), <code>created</code>, <code>files</code> (names of the files in the backup).</p>
+<h3>&lt;item UUID&gt;.meta</h3>
+<p>The bytes <code>KMM1</code>, then an AES-GCM box under HKDF(master, "meta") with the item UUID as additional data. It holds JSON: <code>id</code>, <code>kind</code> ("file" or "folder"), <code>name</code>, <code>folder</code> (parent UUID, if any), <code>size</code>, <code>type</code> (uniform type identifier), <code>added</code>, <code>originalDate</code>, <code>sha256</code>, <code>fileKey</code>, <code>photoID</code>.</p>
+<h3>&lt;item UUID&gt;.blob</h3>
+<p>A 32-byte header: <code>KMB1</code>, version byte 1, 3 zero bytes, chunk size (4 bytes, normally 1,048,576), plaintext length (8 bytes), 12 zero bytes. Then each chunk as ciphertext followed by its 16-byte tag, under the file key. An empty file has one empty chunk.</p>
+<p>Chunk <em>i</em> (from 0) uses the nonce of 4 zero bytes and <em>i</em> (8 bytes). Its additional data is the 32-byte header, the item UUID's 16 bytes, <em>i</em> (8 bytes), and one byte: 1 for the last chunk, else 0.</p>
+<h3>&lt;item UUID&gt;.thumb</h3>
+<p>An AES-GCM box of a JPEG under HKDF(file key, "thumb"), with the item UUID as additional data.</p>
+<h2>Single-file backup (.vault)</h2>
+<p>The bytes <code>KMV1</code>, then for each file of the folder above: name length (2 bytes), name (UTF-8), data length (8 bytes), data.</p>
+<h2>What is not in a backup</h2>
+<p>No PIN and nothing a PIN can open. On the iPhone, a PIN is stretched with PBKDF2-HMAC-SHA512 (300,000 rounds, 16-byte salt) and combined with a secret that never leaves the device. The second vault is not backed up.</p>
+</main>
+<footer>Jason Moser · PO Box 2421, Santa Clara, CA 95055 · <a href="mailto:support.vvdh@gmail.com">support.vvdh@gmail.com</a> · +1 319-403-7899</footer>
+</body>
+</html>
