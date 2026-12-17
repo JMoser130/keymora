@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keymora Security</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a href="index.html">Keymora</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="security.html" aria-current="page">Security</a><a href="es.html">Español</a></nav></header>
+<main>
+<h1>How Keymora protects your files</h1>
+<p>Keymora is built so that you can check what it claims. Here is what it does, what it does not do, and where the details are published.</p>
+<div class="card"><p><strong>At a glance</strong><br>
+No account and no server of ours. Nothing about you or your files is sent to us.<br>
+Every file is encrypted on your iPhone with AES-256-GCM, each with its own key.<br>
+A file counts as saved only after Keymora opens its encrypted copy and compares it with the original.<br>
+Your iCloud backup can be opened with your 12 recovery words only, never with your PIN.<br>
+No ads, no analytics and no third-party code. Only Apple's own encryption is used.</p></div>
+<h2>Your files</h2>
+<p>Each file is split into pieces and encrypted with AES-256-GCM, using a fresh random key for that file. Every piece is tied to its place in the file, so a piece that is moved, swapped with another file's or cut off is detected and refused. Names and thumbnails are encrypted too. What sits on your iPhone is unreadable without your keys.</p>
+<h2>Your PIN and Face ID</h2>
+<p>Your PIN is never stored. It is slowed down on purpose and mixed with a key that stays on your iPhone, so guessing is slow even for someone who copies the files off. Wrong PINs make the wait longer, and changing the clock does not shorten it. A Face ID unlock stops working if the faces enrolled on the iPhone change, and the PIN still opens the vault.</p>
+<h2>Your recovery words and backup</h2>
+<p>The 12 words are the only way back in if you forget your PIN, and the only way to open a backup on a new iPhone. Backups go to your own iCloud Drive, encrypted before they leave the app. A backup holds no PIN and nothing a PIN can open, so a short PIN cannot be guessed against the copy in iCloud. "Check My Backup" opens every file in it so you know it works before you need it.</p>
+<h2>Proof before delete</h2>
+<p>When you add photos, Keymora encrypts each one, opens it again and compares it with what you gave it. "Remove originals" is offered only for items that passed, and iOS asks you to confirm before anything leaves your Photos.</p>
+<h2>Nothing else gets a copy</h2>
+<p>When the app goes to the background, it is covered so the app switcher shows no files. Copies made for sharing or export are deleted when you finish. The Second PIN opens a separate vault that shows nothing of the first.</p>
+<h2>What we do not claim</h2>
+<ul>
+<li>Keymora has not been audited by an outside firm. Instead the file format is published, so anyone can check it.</li>
+<li>If you lose both your PIN and your 12 words, nobody can open your vault, including us.</li>
+<li>The Second PIN does not hide that more data exists, and it is not protection against forensic tools or legal orders.</li>
+<li>A phone that is already compromised, or someone watching you type your PIN, is beyond what an app can prevent.</li>
+</ul>
+<h2>Check it yourself</h2>
+<p>The <a href="format.html">file format</a> is public, so you can see exactly how a backup is built. The <a href="privacy.html">privacy policy</a> says what we collect: nothing. To report a security problem, write to <a href="mailto:support.vvdh@gmail.com">support.vvdh@gmail.com</a>.</p>
+</main>
+<footer>Jason Moser · PO Box 2421, Santa Clara, CA 95055 · <a href="mailto:support.vvdh@gmail.com">support.vvdh@gmail.com</a> · +1 319-403-7899</footer>
+</body>
+</html>
