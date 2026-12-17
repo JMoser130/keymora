@@ -1,0 +1,52 @@
+{
+  "about": "Known-answer tests for the Keymora file format version 1. Made by make_vectors.py, not by the app.",
+  "hkdf": [
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "label": "recovery",
+      "key": "b51a3a40fdde1de06a27627a6b44287a19c12f7665660e28aee1a0a8177e2f2b"
+    },
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "label": "meta",
+      "key": "cd6172df1a4167cdba52a290826ae828adec35d9f5b304040cc0902db250f73e"
+    },
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "label": "phrase",
+      "key": "3610d3ed66be9aa6affc49e817e115d4d019d5840a307520202edb9ff8c7d56d"
+    },
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "label": "thumb",
+      "key": "681adc434a8542a922979b9aa754fa84ee2d06e6e03d4923d70cc9824c939355"
+    }
+  ],
+  "words": [
+    {
+      "list": "english",
+      "words": "legal winner thank year wave sausage worth useful legal winner thank yellow",
+      "entropy": "7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f"
+    },
+    {
+      "list": "spanish",
+      "words": "ligero vista talar yogur venta queso yacer trozo ligero vista talar zafiro",
+      "entropy": "7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f"
+    }
+  ],
+  "blob": {
+    "key": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "itemID": "6F1C2D3E-4A5B-4C6D-8E7F-90A1B2C3D4E5",
+    "swappedItemID": "6F1C2D3E-4A5B-4C6D-8E7F-90A1B2C3D4E6",
+    "chunkSize": 16,
+    "plaintext": "4b65796d6f7261207465737420766563746f723a20343020627974657320686572652e2e2e2e2e2e",
+    "file": "4b4d4231010000000000001000000000000000280000000000000000000000008d1ca274d22774c56b4f97785746cf99502913236fad212cfcd83bdf5c55588dd8a798868534012e15b1b40ce1f413cfbac12dcd814720cebf5245135cc95ac11a4e381f419fa988d181d84b06dc7725ac52018475e4b1a9"
+  },
+  "golden": {
+    "archive": "golden-v1.vault",
+    "words": "legal winner thank year wave sausage worth useful legal winner thank yellow",
+    "files": 1,
+    "sha256": "bce0aff19cf5aa6a7469a30d61d04e4376e4bbf6381052ee9e7f33925c954d52",
+    "note": "A backup made by app version 1.0 (see KeymoraTests/GoldenVaultV1.swift). One file, IDs/passport.pdf, bytes 0 to 99."
+  }
+}
